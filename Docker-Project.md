@@ -15,7 +15,7 @@ This will make the PostgreSQL server reachable from both IPv4 and IPv6. If you w
 Next the PostgresSQL needs to be started using the command: `systemctl start PostgreSQL`
 To check if it has started properly run the command `systemctl status PostgreSQL`
 
-##Creating a Database
+## Creating a Database
 To create a database using postreSQL you must first create a user and give it a password. This can be done by using the following sets of commands:
 First use postgres(PostgreSQL's own user) to enter the sql: `sudo -u postgres psql`
 

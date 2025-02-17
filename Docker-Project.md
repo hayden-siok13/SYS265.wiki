@@ -52,6 +52,8 @@ After creating a database for metabase, now you have run a Docker command that t
 
 If the command runs successfully you should be given a long string of letters and numbers. That string is the container ID of the Metabase container.
 
- 
+## Docker-compose.yml File
+Once the database has been set up and the docker container created it is now time to edit the docker-compose.yml file so it is sutible for running Metabase with a PostgreSQL database named metabaseappdb. The docker-compose.yml file can be found [here](https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker)
+
 
 

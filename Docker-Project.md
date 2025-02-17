@@ -55,78 +55,78 @@ If the command runs successfully you should be given a long string of letters an
 ## Docker-compose.yml File
 Once the database has been set up and the docker container created it is now time to edit the docker-compose.yml file so it is sutible for running Metabase with a PostgreSQL database named metabaseappdb. The docker-compose.yml file can be found [here](https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker). This is from Metabase's own set-up procedure page. The docker-compose.yml file will look like this:
 
-version: "3.9"
+`version: "3.9"`
 
-services:
+`services:`
 
-  metabase:
+  `metabase:`
 
-    image: metabase/metabase:latest
+    `image: metabase/metabase:latest`
 
-    container_name: metabase
+    `container_name: metabase`
 
-    hostname: metabase
+    `hostname: metabase`
 
-    volumes:
+    `volumes:`
 
-      - /dev/urandom:/dev/random:ro
-    ports:
+      `- /dev/urandom:/dev/random:ro`
+    `ports:`
 
-      - 3000:3000
+      `- 3000:3000`
 
-    environment:
+    `environment:`
 
-      MB_DB_TYPE: postgres
+      `MB_DB_TYPE: postgres`
 
-      MB_DB_DBNAME: metabaseappdb
+      `MB_DB_DBNAME: metabaseappdb`
 
-      MB_DB_PORT: 5432
+      `MB_DB_PORT: 5432`
 
-      MB_DB_USER: metabase
+      `MB_DB_USER: metabase`
 
-      MB_DB_PASS: mysecretpassword
+      `MB_DB_PASS: mysecretpassword`
 
-      MB_DB_HOST: postgres
+      `MB_DB_HOST: postgres`
 
-    networks:
+    `networks:`
 
-      - metanet1
+      `- metanet1`
 
-    healthcheck:
+    `healthcheck:`
 
-      test: curl --fail -I http://localhost:3000/api/health || exit 1
+      `test: curl --fail -I http://localhost:3000/api/health || exit 1`
 
-      interval: 15s
+      `interval: 15s`
 
-      timeout: 5s
+      `timeout: 5s`
 
-      retries: 5
+      `retries: 5`
 
-  postgres:
+  `postgres:`
 
-    image: postgres:latest
+    `image: postgres:latest`
 
-    container_name: postgres
+    `container_name: postgres`
 
-    hostname: postgres
+    `hostname: postgres`
 
-    environment:
+    `environment:`
 
-      POSTGRES_USER: metabase
+      `POSTGRES_USER: metabase`
 
-      POSTGRES_DB: metabaseappdb
+      `POSTGRES_DB: metabaseappdb`
 
-      POSTGRES_PASSWORD: mysecretpassword
+      `POSTGRES_PASSWORD: mysecretpassword`
 
-    networks:
+    `networks:`
 
-      - metanet1
+      `- metanet1`
 
-networks:
+`networks:`
 
-  metanet1:
+  `metanet1:`
 
-    driver: bridge
+    `driver: bridge`
 
 
 

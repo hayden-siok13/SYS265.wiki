@@ -15,12 +15,16 @@ This will make the PostgreSQL server reachable from both IPv4 and IPv6. If you w
 Next the PostgresSQL needs to be started using the command: `systemctl start PostgreSQL`
 To check if it has started properly run the command `systemctl status PostgreSQL`
 
-TO create a database using postreSQL you must first create a user and give it a password. This can be done by using the following sets of commands:
-First use postgres(PostgreSQL's own user) to enter the sql: `sudo -u postgres psql`
-In the sql create the user: `CREATE USER myuser WITH PASSWORD 'mypassword';` *Fill in my user with desired user and mypassword with the corresponding password. 
-To give the user the ability to create databases: `ALTER USER myuser CREATEDB;`
-To give them superuser privileges: `ALTER USER myuser WITH SUPERUSER;`
 ##Creating a Database
+To create a database using postreSQL you must first create a user and give it a password. This can be done by using the following sets of commands:
+First use postgres(PostgreSQL's own user) to enter the sql: `sudo -u postgres psql`
+
+In the sql create the user: `CREATE USER myuser WITH PASSWORD 'mypassword';` *Fill in my user with desired user and mypassword with the corresponding password. 
+
+To give the user the ability to create databases: `ALTER USER myuser CREATEDB;`
+
+To give them superuser privileges: `ALTER USER myuser WITH SUPERUSER;`
+
 Now you can create a Postgres database for Metabase to use. The database can be created using the command:
 `createdb metabaseappdb`
 

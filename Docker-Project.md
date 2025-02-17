@@ -30,12 +30,19 @@ Now you can create a Postgres database for Metabase to use. The database can be 
 
 After creating a database for metabase, now you have run a Docker command that tells Metabase to use the created database. This can be done using the following command:
 `docker run -d -p 8080:80 \
+
   -e "MB_DB_TYPE=postgres" \
+
   -e "MB_DB_DBNAME=metabaseappdb" \
+
   -e "MB_DB_PORT=5432" \
+
   -e "MB_DB_USER=name" \
+
   -e "MB_DB_PASS=password" \
+
   -e "MB_DB_HOST=my-database-host" \
+
    --name metabase metabase/metabase
 `
 If the command runs successfully you should be given a long string of letters and numbers. That string is the container ID of the Metabase container.

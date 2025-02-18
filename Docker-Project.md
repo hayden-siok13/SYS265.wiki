@@ -31,26 +31,18 @@ To give them superuser privileges: `ALTER USER myuser WITH SUPERUSER;`
 Now you can create a Postgres database for Metabase to use. The database can be created using the command:
 `createdb metabaseappdb`
 
-After creating a database for metabase, now you have run a Docker command that tells Metabase to use the created database. This can be done using the following command:
-
-`docker run -d -p 8080:80 \`
-
-  `-e "MB_DB_TYPE=postgres" \`
-
-  `-e "MB_DB_DBNAME=metabaseappdb" \`
-
-  `-e "MB_DB_PORT=5432" \`
-
-  `-e "MB_DB_USER=name" \`
-
-  `-e "MB_DB_PASS=password" \`
-
-  `-e "MB_DB_HOST=my-database-host" \`
-
-   `--name metabase metabase/metabase`
-
-
-If the command runs successfully you should be given a long string of letters and numbers. That string is the container ID of the Metabase container.
 
 ## Docker-compose.yml File
-Once the database has been set up and the docker container created it is now time to edit the docker-compose.yml file so it is sutible for running Metabase with a PostgreSQL database named metabaseappdb. The docker-compose.yml file can be found [here](https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker). This is from Metabase's own set-up procedure page. 
+Once the database has been set up and the docker container created it is now time to edit the docker-compose.yml file so it is sutible for running Metabase with a PostgreSQL database named metabaseappdb. The docker-compose.yml file can be found [here](https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker). This is from Metabase's own set-up procedure page. When creating the docker-compose.yml file there are some things that need to be changed to make it work. 
+
+For any of the parts asking about the data base user and password you must set it to the user and password you created for the PostgreSQL database. The specific ones that need to be changed are:
+
+`MB_DB_USER: (enter your user here)` 
+
+`MB_DB_PASS: (enter your password here)`
+
+`POSTGRES_USER: (enter your user here)`
+
+`POSTGRES_PASSWORD: (enter your password here)`
+
+## Final Steps
